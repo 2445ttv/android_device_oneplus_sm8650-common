@@ -143,10 +143,6 @@ $(call soong_config_set,BIONIC,use_jemalloc_for_display_stack,false)
 # Dolby
 $(call inherit-product, vendor/sony/dolby/sonydolby.mk)
 
-# Passthrough charging
-PRODUCT_PACKAGES += \
-    BypassCharge
-
 # Enable whole-program R8 Java optimizations for SystemUI and system_server,
 # but also allow explicit overriding for testing and development.
 SYSTEM_OPTIMIZE_JAVA := true
@@ -167,6 +163,13 @@ SPAMMY_LOG_TAGS := \
 ifneq ($(TARGET_BUILD_VARIANT),eng)
 PRODUCT_VENDOR_PROPERTIES += \
     $(foreach tag,$(SPAMMY_LOG_TAGS),log.tag.$(tag)=E)
+endif
+
+# Doze
+ifneq ($(TARGET_IS_TABLET),true)
+PRODUCT_PACKAGES += \
+    OPlusFrameworksResPhoneCommon \
+    OPlusSettingsResPhoneCommon
 endif
 
 # DRM
