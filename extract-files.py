@@ -128,7 +128,6 @@ blob_fixups: blob_fixups_user_type = {
             r'\1    user root\n'
         ),
     'vendor/etc/sensors/hals.conf': blob_fixup()
-<<<<<<< HEAD
         .regex_replace(r'sensors\.qsh\.so', 'sensors.fusionlight.so')
         .add_line_if_missing('sensors.udfps.so'),
     'vendor/lib64/libqcodec2_core.so': blob_fixup()
